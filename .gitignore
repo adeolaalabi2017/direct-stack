@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local uploads
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Database
+prisma/*.db
+prisma/*.db-journal
+*.sqlite
+*.sqlite3
+
+# Logs & misc
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+coverage/

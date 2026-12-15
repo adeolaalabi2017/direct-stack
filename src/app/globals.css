@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root {
+  --background: #fafafa;
+  --card: #f4f4f5;
+  --panel: #ffffff;
+  --accent: #ececef;
+  --border: #e4e4e7;
+  --ring: #a1a1aa;
+  --focus-ring: #2563eb;
+  --foreground: #09090b;
+  --muted-foreground: #52525b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --contrast: #09090b;
+  --contrast-foreground: #ffffff;
+}
+
+.dark {
+  --background: #09090b;
+  --card: #111113;
+  --panel: #18181b;
+  --accent: #222226;
+  --border: #27272a;
+  --ring: #52525b;
+  --focus-ring: #60a5fa;
+  --foreground: #fafafa;
+  --muted-foreground: #a1a1aa;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --contrast: #fafafa;
+  --contrast-foreground: #09090b;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+button:not(:disabled),
+a[href],
+select:not(:disabled),
+summary,
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
